@@ -1,0 +1,39 @@
+<div class="course-container">
+  
+  <aside class="sidebar">
+    <div class="roadmap-card">
+      <h2 class="roadmap-title">Contenido del Curso</h2>
+      
+      <div *ngFor="let module of modules">
+        <h3 class="module-title">{{ module.title }}</h3>
+        <ul class="unit-list">
+          <li *ngFor="let unit of module.units" 
+              class="unit-item" 
+              [class.completed]="unit.completed"
+              [class.active]="unit.id === currentUnit?.id"
+              (click)="selectUnit(unit)">
+            <p class="unit-name">{{ unit.title }}</p>
+            <span class="unit-time">{{ unit.duration }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content-viewer">
+    <div *ngIf="currentUnit" class="viewer-card">
+      
+      <div class="viewer-header">
+        <h1 class="unit-main-title">{{ currentUnit.title }}</h1>
+        <button class="btn-complete" (click)="markAsCompleted()">
+          ✔ Marcar como Completado
+        </button>
+      </div>
+
+      <div *ngIf="currentUnit.fileUrl" class="pdf-container">
+        <iframe [src]="currentUnit.fileUrl | safeUrl" class="pdf-viewer" title="Visor de Documento"></iframe>
+      </div>
+
+    </div>
+  </main>
+</div>
