@@ -30,10 +30,16 @@
         </button>
       </div>
 
-      <div *ngIf="currentUnit.fileUrl" class="pdf-container">
+      <div *ngIf="currentUnit.fileUrl && currentUnit.type !== 'video'" class="pdf-container">
         <iframe [src]="currentUnit.fileUrl | safeUrl" class="pdf-viewer" title="Visor de Documento"></iframe>
       </div>
 
+      <div *ngIf="currentUnit.fileUrl && currentUnit.type === 'video'" class="video-container">
+        <video controls class="video-player">
+          <source [src]="currentUnit.fileUrl | safeUrl" type="video/mp4">
+          Tu navegador no soporta la reproducción de videos.
+        </video>
+      </div>
     </div>
   </main>
 </div>

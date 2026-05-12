@@ -2,7 +2,7 @@ export interface Unit {
   id: string;
   title: string;
   duration: string;
-  type: 'reading' | 'slides';
+  type: 'reading' | 'slides' | 'video';
   fileUrl: string;
   completed: boolean;
 }
