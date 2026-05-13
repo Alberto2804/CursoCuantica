@@ -13,6 +13,9 @@
 .sidebar {
   width: 320px;
   flex-shrink: 0;
+  position: sticky;
+  top: 20px; 
+  height: calc(100vh - 40px); 
 }
 
 .roadmap-card {
@@ -21,6 +24,27 @@
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  /* Ocupa el 100% del sidebar y activa el scroll interno */
+  height: 100%;
+  overflow-y: auto; 
+}
+
+/* --- DISEÑO MODERNO PARA LA BARRA DE SCROLL --- */
+.roadmap-card::-webkit-scrollbar {
+  width: 8px;
+}
+.roadmap-card::-webkit-scrollbar-track {
+  background: #f8f9fa; 
+  border-radius: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.roadmap-card::-webkit-scrollbar-thumb {
+  background: #d4d4d4; 
+  border-radius: 8px;
+}
+.roadmap-card::-webkit-scrollbar-thumb:hover {
+  background: #008080; /* Turquesa al pasar el ratón */
 }
 
 .roadmap-title {
@@ -167,3 +191,32 @@
   max-height: 75vh;
   outline: none;
 }
+/* Botón cuando la unidad ya está completada */
+.btn-uncomplete {
+  background: #e0e0e0; /* Gris claro */
+  color: #666;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-uncomplete:hover {
+  background: #d4d4d4;
+  color: #333;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: #008080;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.btn-back:hover { text-decoration: underline; }

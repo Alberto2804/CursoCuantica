@@ -1,7 +1,7 @@
 <div class="course-container">
-  
   <aside class="sidebar">
     <div class="roadmap-card">
+        <button routerLink="/" class="btn-back">← Volver al Aula Virtual</button>
       <h2 class="roadmap-title">Contenido del Curso</h2>
       
       <div *ngFor="let module of modules">
@@ -25,8 +25,11 @@
       
       <div class="viewer-header">
         <h1 class="unit-main-title">{{ currentUnit.title }}</h1>
-        <button class="btn-complete" (click)="markAsCompleted()">
-          ✔ Marcar como Completado
+       <button 
+            [class.btn-complete]="!currentUnit.completed" 
+            [class.btn-uncomplete]="currentUnit.completed" 
+            (click)="toggleCompletion()">
+            {{ currentUnit.completed ? '✘ Desmarcar Unidad' : '✔ Marcar como Completado' }}
         </button>
       </div>
 
@@ -35,11 +38,11 @@
       </div>
 
       <div *ngIf="currentUnit.fileUrl && currentUnit.type === 'video'" class="video-container">
-        <video controls class="video-player">
-          <source [src]="currentUnit.fileUrl | safeUrl" type="video/mp4">
+        <video controls class="video-player" [src]="currentUnit.fileUrl">
           Tu navegador no soporta la reproducción de videos.
         </video>
       </div>
+      
     </div>
   </main>
 </div>

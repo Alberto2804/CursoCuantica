@@ -1,0 +1,37 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2>{{ esRegistro ? 'Crear Cuenta' : 'Iniciar Sesión' }}</h2>
+    <p>{{ esRegistro ? 'Únete a la Academia Cuántica' : 'Guarda y continúa tu progreso' }}</p>
+    
+   <button class="btn-google" (click)="loginConGoogle()">
+      <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google" class="google-icon">
+      Continuar con Google
+    </button>
+
+    <div class="divider"><span>O usa tu email</span></div>
+
+    <div class="error-box" *ngIf="mensajeError">
+      ⚠️ {{ mensajeError }}
+    </div>
+
+    <input *ngIf="esRegistro" type="text" placeholder="Tu nombre completo" class="input-field" [(ngModel)]="nombre">
+    
+    <input type="email" placeholder="Correo electrónico" class="input-field" [(ngModel)]="email">
+    
+    <input type="password" placeholder="Contraseña (mínimo 6 caracteres)" class="input-field" [(ngModel)]="pass">
+    
+    <input *ngIf="esRegistro" type="password" placeholder="Confirmar contraseña" class="input-field" [(ngModel)]="passConfirm">
+    
+    <div class="buttons">
+      <ng-container *ngIf="!esRegistro">
+        <button class="btn-primary" (click)="procesarLogin()">Entrar</button>
+        <p class="toggle-text">¿No tienes cuenta? <a (click)="cambiarModo(true)">Regístrate aquí</a></p>
+      </ng-container>
+
+      <ng-container *ngIf="esRegistro">
+        <button class="btn-primary" (click)="procesarRegistro()">Completar Registro</button>
+        <p class="toggle-text">¿Ya tienes cuenta? <a (click)="cambiarModo(false)">Inicia sesión</a></p>
+      </ng-container>
+    </div>
+  </div>
+</div>

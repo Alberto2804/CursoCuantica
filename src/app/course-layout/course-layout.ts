@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { SafeUrlPipe } from '../safe-url.pipe'; 
 import { CourseService } from '../course.service';
 import { Module, Unit } from '../course.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-course-layout',
   standalone: true,
-  imports: [CommonModule, SafeUrlPipe],
+  imports: [CommonModule, SafeUrlPipe, RouterLink],
   templateUrl: './course-layout.html',
   styleUrls: ['./course-layout.css']
 })
@@ -29,9 +30,9 @@ export class CourseLayoutComponent implements OnInit {
     this.currentUnit = unit;
   }
 
-  markAsCompleted(): void {
+  toggleCompletion(): void {
     if (this.currentUnit) {
-      this.currentUnit.completed = true;
+      this.currentUnit.completed = !this.currentUnit.completed;
     }
   }
 }
