@@ -12,5 +12,11 @@ import { AuthService } from '../auth.service';
 })
 export class HomeComponent {
   authService = inject(AuthService);
+  usuarioLogueado: any = null; 
 
+  constructor() {
+    this.authService.user$.subscribe(user => {
+      this.usuarioLogueado = user;
+    });
+  }
 }

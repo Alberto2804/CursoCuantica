@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap');
 .dashboard-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -7,18 +8,26 @@
 
 .dashboard-header {
   text-align: center;
+  padding: 60px 20px;
   margin-bottom: 50px;
+  background-color: #2c3e50; /* Fondo oscuro parecido a la foto */
+  /* Si tienes la foto de las montañas, puedes usar esto en su lugar:
+  background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../assets/montanas.jpg'); 
+  background-size: cover; */
+  border-top: 8px solid #8cc63f; /* La franja verde superior de SPILab */
+  border-radius: 0 0 15px 15px;
+  position: relative;
 }
 
 .dashboard-header h1 {
-  font-size: 2.5rem;
-  color: #222;
+  font-size: 2.8rem;
+  color: white; /* Texto en blanco para contrastar */
   margin-bottom: 10px;
 }
 
 .dashboard-header p {
-  color: #666;
-  font-size: 1.1rem;
+  color: #d1d8e0;
+  font-size: 1.2rem;
 }
 
 /* Rejilla de tarjetas */
@@ -46,16 +55,27 @@
 
 .card-image {
   height: 180px;
-  background: #008080;
+  background: #8cc63f; /* Fondo verde si la imagen no carga */
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
+  overflow: hidden;
 }
 
-.card-image.grey { background: #ccc; }
 
+/* NUEVAS REGLAS PARA LA IMAGEN */
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Hace que la foto rellene la caja perfectamente sin deformarse */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Y para que el badge de "Nuevo" se vea por encima de la foto */
 .badge {
   position: absolute;
   top: 15px;
@@ -66,6 +86,7 @@
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: bold;
+  z-index: 2; /* Obligamos a que el cartelito flote sobre la imagen */
 }
 
 .badge.lock { background: #555; }
@@ -74,8 +95,9 @@
   padding: 20px;
 }
 
+
 .category {
-  color: #008080;
+  color: #8cc63f; /* Verde SPILab */
   font-weight: bold;
   font-size: 0.75rem;
   letter-spacing: 1px;
@@ -124,4 +146,68 @@
 
 .btn-login-top:hover {
   background-color: #006666;
+}
+
+/* Botón de Logout en la esquina superior */
+.btn-login-top.logout {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn-login-top.logout:hover {
+  background-color: #ff4757; /* Rojo para indicar "Salir" */
+  color: white;
+  border-color: #ff4757;
+}
+
+/* --- BARRA DE NAVEGACIÓN (STICKY) --- */
+.spilab-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #8cc63f; /* Verde corporativo SPILab */
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  box-sizing: border-box;
+}
+
+.spilab-navbar .nav-brand {
+  color: white;
+  margin: 0;
+  font-family: 'Montserrat', sans-serif; /* Usamos la nueva fuente profesional */
+  font-size: 1.9rem;
+  font-weight: 800; /* Letra extra gruesa */
+  letter-spacing: 1.5px; /* Separamos un pelín las letras */
+  text-transform: uppercase; /* Lo forzamos a MAYÚSCULAS para que parezca un logo */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2); /* Una sombra muy sutil para que destaque */
+}
+
+.spilab-navbar .nav-logout {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid white;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.spilab-navbar .nav-logout:hover {
+  background-color: #ff4757; /* Rojo para indicar "Salir" */
+  color: white;
+  border-color: #ff4757;
 }

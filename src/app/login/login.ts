@@ -13,22 +13,21 @@ import { AuthService } from '../auth.service';
 export class LoginComponent {
   authService = inject(AuthService);
   private cdr = inject(ChangeDetectorRef);
-  
+
+
   esRegistro = false; 
-  mensajeError = ''; 
+  mensajeError = '';
 
   nombre = '';
   email = '';
   pass = '';
   passConfirm = '';
 
-  // 1. COMPROBADOR DE FORMATO DE EMAIL
   esEmailValido(email: string): boolean {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return regex.test(email);
   }
 
-  // 2. FUNCIÓN PARA TRADUCIR ERRORES DE FIREBASE
   manejarErrorFirebase(error: any) {
     if (error.code === 'auth/email-already-in-use') {
       this.mensajeError = 'Este correo ya está registrado. Intenta iniciar sesión.';
@@ -40,7 +39,6 @@ export class LoginComponent {
     this.cdr.detectChanges();
   }
 
-  // 3. REGISTRO
   async procesarRegistro() {
     this.mensajeError = '';
 
@@ -61,7 +59,6 @@ export class LoginComponent {
       return;
     }
 
-    // Intentamos conectar con Firebase
     try {
       await this.authService.registrar(this.nombre, this.email, this.pass);
     } catch (error: any) {
@@ -69,7 +66,6 @@ export class LoginComponent {
     }
   }
 
-  // 4. LOGIN
   async procesarLogin() {
     this.mensajeError = '';
     
@@ -85,11 +81,10 @@ export class LoginComponent {
     try {
       await this.authService.login(this.email, this.pass);
     } catch (error: any) {
-      this.manejarErrorFirebase(error); // Si falla, lo pintamos en rojo
+      this.manejarErrorFirebase(error);
     }
   }
 
-  // 5. LOGIN CON GOOGLE
   async loginConGoogle() {
     this.mensajeError = '';
     try {

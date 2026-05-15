@@ -1,7 +1,11 @@
+<header class="spilab-navbar">
+  <h2 class="nav-brand">Cursos SPILab</h2>
+  <button (click)="authService.logout()" class="nav-logout">Cerrar Sesión</button>
+</header>
+
 <div class="dashboard-container">
   <header class="dashboard-header">
-    <button routerLink="/login" class="btn-login-top">👤 Iniciar Sesión</button>
-    <h1>Mi Academia Cuántica</h1>
+    <h1>Mi Academia de Cursos</h1>
     <p>Selecciona un curso para comenzar tu aprendizaje</p>
   </header>
 
@@ -9,14 +13,14 @@
     <div class="course-card" [routerLink]="['/curso/cuantica']">
       <div class="card-image">
         <div class="badge">Nuevo</div>
-        <img src="assets/cuantica-banner.jpg" alt="Computación Cuántica">
+        <img src="assets/Quantum_computer.jpg" alt="Computación Cuántica">
       </div>
       <div class="card-content">
         <span class="category">TECNOLOGÍA</span>
-        <h2>Computación Cuántica</h2>
+        <h2>Introducción a la computación cuántica e ingeniería de software cuántico</h2>
         <p>Aprende desde los fundamentos físicos hasta la implementación de algoritmos en IBM y AWS.</p>
         <div class="card-footer">
-          <span><i class="icon">📚</i> 2 Módulos</span>
+          <span><i class="icon">📚</i> 4 Módulos</span>
           <span><i class="icon">⏱️</i> Intermedio</span>
         </div>
       </div>
@@ -29,7 +33,7 @@
       <div class="card-content">
         <span class="category">IA</span>
         <h2>Machine Learning Avanzado</h2>
-        <p>Curso en desarrollo. Suscríbete para recibir noticias sobre el lanzamiento.</p>
+        <p>Curso en desarrollo.</p>
       </div>
     </div>
   </div>

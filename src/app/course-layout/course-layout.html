@@ -1,7 +1,12 @@
+<header class="spilab-navbar">
+  <h2 class="nav-brand">Cursos SPILab</h2>
+  <button (click)="authService.logout()" class="nav-logout">Cerrar Sesión</button>
+</header>
+
 <div class="course-container">
   <aside class="sidebar">
     <div class="roadmap-card">
-        <button routerLink="/" class="btn-back">← Volver al Aula Virtual</button>
+        <button routerLink="/home" class="btn-back">← Volver al Aula Virtual</button>
       <h2 class="roadmap-title">Contenido del Curso</h2>
       
       <div *ngFor="let module of modules">
@@ -33,16 +38,34 @@
         </button>
       </div>
 
-      <div *ngIf="currentUnit.fileUrl && currentUnit.type !== 'video'" class="pdf-container">
+      <div *ngIf="currentUnit.fileUrl && currentUnit.type !== 'video' && currentUnit.type !== 'download'" class="pdf-container">
         <iframe [src]="currentUnit.fileUrl | safeUrl" class="pdf-viewer" title="Visor de Documento"></iframe>
       </div>
 
       <div *ngIf="currentUnit.fileUrl && currentUnit.type === 'video'" class="video-container">
-        <video controls class="video-player" [src]="currentUnit.fileUrl">
-          Tu navegador no soporta la reproducción de videos.
-        </video>
+        <iframe 
+          class="video-player"
+          [src]="currentUnit.fileUrl | safeUrl" 
+          width="100%" 
+          style="min-height: 500px;"
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
       </div>
       
+      <div *ngIf="currentUnit.fileUrl && currentUnit.type === 'download'" class="download-container">
+        <div class="download-card">
+          <div class="icon-box">📦</div>
+          <h3>Recursos de la Unidad</h3>
+          <p>Esta unidad contiene ejemplos de código y material práctico comprimido.</p>
+          <a [href]="currentUnit.fileUrl" target="_blank" class="btn-download-action" download>
+            📥 Descargar material (.zip)
+          </a>
+          <p class="download-hint">El archivo se descargará directamente en tu ordenador.</p>
+        </div>
+      </div>
+
     </div>
   </main>
 </div>

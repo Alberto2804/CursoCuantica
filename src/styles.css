@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/* --- RESETEO GLOBAL PARA QUITAR BORDES BLANCOS --- */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #f5f7fa; /* Un fondo gris muy clarito para toda la web, opcional */
+}

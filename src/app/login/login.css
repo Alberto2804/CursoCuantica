@@ -29,9 +29,32 @@
   gap: 10px;
   margin-top: 20px;
 }
-.btn-primary { background: #008080; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
-.btn-secondary { background: white; color: #008080; border: 2px solid #008080; padding: 10px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
-.btn-primary:hover { background: #006666; }
+.btn-primary { 
+  background: #8cc63f; /* Verde SPILab */
+  color: white; 
+  border: none; 
+  padding: 12px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-size: 16px; 
+  font-weight: bold; 
+  transition: background 0.2s;
+}
+
+.btn-primary:hover { 
+  background: #75a832; /* Verde un poco más oscuro al pasar el ratón */
+}
+
+.btn-secondary { 
+  background: white; 
+  color: #8cc63f; 
+  border: 2px solid #8cc63f; 
+  padding: 10px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-size: 16px; 
+  font-weight: bold; 
+}
 /* Estilos extra para Google y alternar vistas */
 .btn-google {
   background: white;
@@ -72,7 +95,7 @@
   color: #666;
 }
 .toggle-text a {
-  color: #008080;
+  color: #8cc63f;
   font-weight: bold;
   cursor: pointer;
 }

@@ -3,7 +3,7 @@
     <h2>{{ esRegistro ? 'Crear Cuenta' : 'Iniciar Sesión' }}</h2>
     <p>{{ esRegistro ? 'Únete a la Academia Cuántica' : 'Guarda y continúa tu progreso' }}</p>
     
-   <button class="btn-google" (click)="loginConGoogle()">
+   <button type="button" class="btn-google" (click)="loginConGoogle()">
       <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google" class="google-icon">
       Continuar con Google
     </button>
@@ -24,12 +24,12 @@
     
     <div class="buttons">
       <ng-container *ngIf="!esRegistro">
-        <button class="btn-primary" (click)="procesarLogin()">Entrar</button>
+        <button type="button" class="btn-primary" (click)="procesarLogin()">Entrar</button>
         <p class="toggle-text">¿No tienes cuenta? <a (click)="cambiarModo(true)">Regístrate aquí</a></p>
       </ng-container>
 
       <ng-container *ngIf="esRegistro">
-        <button class="btn-primary" (click)="procesarRegistro()">Completar Registro</button>
+        <button type="button" class="btn-primary" (click)="procesarRegistro()">Completar Registro</button>
         <p class="toggle-text">¿Ya tienes cuenta? <a (click)="cambiarModo(false)">Inicia sesión</a></p>
       </ng-container>
     </div>

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap');
 /* --- LAYOUT PRINCIPAL --- */
 .course-container {
   display: flex;
@@ -14,8 +15,8 @@
   width: 320px;
   flex-shrink: 0;
   position: sticky;
-  top: 20px; 
-  height: calc(100vh - 40px); 
+  top: 90px; /* Lo bajamos para que no tape la barra superior */
+  height: calc(100vh - 110px); 
 }
 
 .roadmap-card {
@@ -44,7 +45,7 @@
   border-radius: 8px;
 }
 .roadmap-card::-webkit-scrollbar-thumb:hover {
-  background: #008080; /* Turquesa al pasar el ratón */
+  background: #8cc63f; 
 }
 
 .roadmap-title {
@@ -55,7 +56,7 @@
 
 .module-title {
   font-size: 15px;
-  color: #008080; /* Turquesa */
+  color: #8cc63f; /* Verde SPILab */
   border-bottom: 2px solid #f0f0f0;
   padding-bottom: 8px;
   margin-bottom: 15px;
@@ -90,15 +91,16 @@
 }
 
 .unit-item:hover .unit-name {
-  color: #008080;
+  color: #8cc63f;
 }
 
 .unit-item.active .unit-name {
-  color: #008080;
+  color: #8cc63f;
   font-weight: 700;
 }
+
 .unit-item.active::before {
-  border-color: #008080;
+  border-color: #8cc63f;
 }
 
 .unit-item.completed::before {
@@ -147,7 +149,7 @@
 }
 
 .btn-complete {
-  background: #008080;
+  background: #8cc63f;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -158,9 +160,8 @@
 }
 
 .btn-complete:hover {
-  background: #006666;
+  background: #75a832;
 }
-
 /* --- CONTENEDOR DEL PDF --- */
 .pdf-container {
   width: 100%;
@@ -211,12 +212,114 @@
 .btn-back {
   background: none;
   border: none;
-  color: #008080;
+  color: #8cc63f; /* Verde SPILab */
   cursor: pointer;
   font-weight: bold;
   margin-bottom: 20px;
   padding: 0;
   display: flex;
   align-items: center;
+  font-size: 1rem;
 }
-.btn-back:hover { text-decoration: underline; }
+.btn-back:hover { 
+  text-decoration: underline; 
+}
+
+/* =========================================
+   NUEVO: CONTENEDOR DE DESCARGAS (ZIP) 
+   ========================================= */
+.download-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh; /* Un poco más bajo que el PDF para que quede centrado bonito */
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.download-card {
+  text-align: center;
+  padding: 40px;
+  max-width: 450px;
+}
+
+.icon-box {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.download-card h3 {
+  margin-top: 0;
+  color: #222;
+  font-size: 1.5rem;
+}
+
+.download-card p {
+  color: #555;
+  line-height: 1.5;
+}
+
+.btn-download-action {
+  display: inline-block;
+  background-color: #8cc63f;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 20px 0;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-download-action:hover {
+  background-color: #75a832;
+  transform: scale(1.05);
+}
+
+.download-hint {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* --- BARRA DE NAVEGACIÓN (STICKY) --- */
+.spilab-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #8cc63f; /* Verde corporativo SPILab */
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  box-sizing: border-box;
+}
+
+.spilab-navbar .nav-brand {
+  color: white;
+  margin: 0;
+  font-family: 'Montserrat', sans-serif; /* Usamos la nueva fuente profesional */
+  font-size: 1.9rem;
+  font-weight: 800; /* Letra extra gruesa */
+  letter-spacing: 1.5px; /* Separamos un pelín las letras */
+  text-transform: uppercase; /* Lo forzamos a MAYÚSCULAS para que parezca un logo */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2); /* Una sombra muy sutil para que destaque */
+}
+.spilab-navbar .nav-logout {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid white;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.spilab-navbar .nav-logout:hover {
+  background-color: #ff4757; /* Rojo para indicar "Salir" */
+  color: white;
+  border-color: #ff4757;
+}

@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup } from '@angular/fire/auth';
+import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, user } from '@angular/fire/auth';
 import { Firestore, doc, setDoc, getDoc } from '@angular/fire/firestore';
 import { Router } from '@angular/router';
 
@@ -10,6 +10,9 @@ export class AuthService {
   private auth = inject(Auth);
   private firestore = inject(Firestore);
   private router = inject(Router);
+
+
+  user$ = user(this.auth);
 
   async loginConGoogle() {
     const provider = new GoogleAuthProvider();
@@ -25,7 +28,7 @@ export class AuthService {
         progreso: [] 
       });
     }
-    this.router.navigate(['/']);
+    this.router.navigate(['/home']);
   }
 
   async registrar(nombre: string, email: string, pass: string) {
@@ -35,16 +38,16 @@ export class AuthService {
       email: email,
       progreso: [] 
     });
-    this.router.navigate(['/']);
+    this.router.navigate(['/home']);
   }
 
   async login(email: string, pass: string) {
     await signInWithEmailAndPassword(this.auth, email, pass);
-    this.router.navigate(['/']);
+    this.router.navigate(['/home']);
   }
 
   logout() {
     signOut(this.auth);
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
 }
