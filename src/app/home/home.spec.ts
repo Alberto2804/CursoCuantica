@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Home } from './home';
+import { HomeC } from './home';
 
 describe('Home', () => {
   let component: Home;

@@ -1,71 +1,155 @@
 <header class="spilab-navbar">
+
   <h2 class="nav-brand">Cursos SPILab</h2>
+
   <button (click)="authService.logout()" class="nav-logout">Cerrar Sesión</button>
+
 </header>
 
+
+
 <div class="course-container">
+
   <aside class="sidebar">
+
     <div class="roadmap-card">
+
         <button routerLink="/home" class="btn-back">← Volver al Aula Virtual</button>
+
       <h2 class="roadmap-title">Contenido del Curso</h2>
+
       
+
       <div *ngFor="let module of modules">
+
         <h3 class="module-title">{{ module.title }}</h3>
+
         <ul class="unit-list">
+
           <li *ngFor="let unit of module.units" 
+
               class="unit-item" 
+
               [class.completed]="unit.completed"
+
               [class.active]="unit.id === currentUnit?.id"
+
               (click)="selectUnit(unit)">
+
             <p class="unit-name">{{ unit.title }}</p>
+
             <span class="unit-time">{{ unit.duration }}</span>
+
           </li>
+
         </ul>
+
       </div>
+
     </div>
+
   </aside>
 
+
+
   <main class="content-viewer">
+
     <div *ngIf="currentUnit" class="viewer-card">
+
       
+
       <div class="viewer-header">
+
         <h1 class="unit-main-title">{{ currentUnit.title }}</h1>
-       <button 
+
+        <button 
+
+            *ngIf="currentUnit.type !== 'material' && currentUnit.type !== 'download'"
+
             [class.btn-complete]="!currentUnit.completed" 
+
             [class.btn-uncomplete]="currentUnit.completed" 
+
             (click)="toggleCompletion()">
+
             {{ currentUnit.completed ? '✘ Desmarcar Unidad' : '✔ Marcar como Completado' }}
+
         </button>
+
       </div>
 
-      <div *ngIf="currentUnit.fileUrl && currentUnit.type !== 'video' && currentUnit.type !== 'download'" class="pdf-container">
-        <iframe [src]="currentUnit.fileUrl | safeUrl" class="pdf-viewer" title="Visor de Documento"></iframe>
+
+
+      <div *ngIf="currentUnit.type === 'pdf'">
+
+        <div class="pdf-download-banner" *ngIf="currentUnit.fileUrl">
+
+          <p>📄 Si deseas guardar el documento original o imprimirlo, 
+
+            <a [href]="currentUnit.fileUrl" download target="_blank">descarga el PDF aquí</a>.
+
+          </p>
+
+        </div>
+
+
+
+        <div class="html-page-content" [innerHTML]="contenidoHtmlCargado"></div>
+
       </div>
+
+
 
       <div *ngIf="currentUnit.fileUrl && currentUnit.type === 'video'" class="video-container">
+
         <iframe 
+
           class="video-player"
+
           [src]="currentUnit.fileUrl | safeUrl" 
+
           width="100%" 
+
           style="min-height: 500px;"
+
           frameborder="0" 
+
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+
           allowfullscreen>
+
         </iframe>
-      </div>
-      
-      <div *ngIf="currentUnit.fileUrl && currentUnit.type === 'download'" class="download-container">
-        <div class="download-card">
-          <div class="icon-box">📦</div>
-          <h3>Recursos de la Unidad</h3>
-          <p>Esta unidad contiene ejemplos de código y material práctico comprimido.</p>
-          <a [href]="currentUnit.fileUrl" target="_blank" class="btn-download-action" download>
-            📥 Descargar material (.zip)
-          </a>
-          <p class="download-hint">El archivo se descargará directamente en tu ordenador.</p>
-        </div>
+
       </div>
 
+      
+
+      <div *ngIf="currentUnit.fileUrl && (currentUnit.type === 'download' || currentUnit.type === 'material')" class="download-container">
+
+        <div class="download-card">
+
+          <div class="icon-box">📦</div>
+
+          <h3>Recursos de la Unidad</h3>
+
+          <p>Esta unidad contiene ejemplos de código y material práctico comprimido.</p>
+
+          <a [href]="currentUnit.fileUrl" target="_blank" class="btn-download-action" download>
+
+            📥 Descargar material (.zip)
+
+          </a>
+
+          <p class="download-hint">El archivo se descargará directamente en tu ordenador.</p>
+
+        </div>
+
+      </div>
+
+
+
     </div>
+
   </main>
+
 </div>
